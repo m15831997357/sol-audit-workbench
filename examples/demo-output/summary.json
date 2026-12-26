@@ -1,0 +1,255 @@
+{
+  "tool": "sol-audit-workbench",
+  "version": "0.1.0",
+  "files": [
+    {
+      "path": "src/Vault.sol",
+      "lines": 63,
+      "pragma": "^0.8.24",
+      "imports": [],
+      "contracts": [
+        {
+          "name": "IERC20",
+          "kind": "interface",
+          "file": "src/Vault.sol",
+          "line": 4,
+          "inherits": []
+        },
+        {
+          "name": "DemoVault",
+          "kind": "contract",
+          "file": "src/Vault.sol",
+          "line": 13,
+          "inherits": []
+        }
+      ],
+      "functions": [
+        {
+          "name": "transfer",
+          "contract": "IERC20",
+          "file": "src/Vault.sol",
+          "line": 5,
+          "visibility": "external",
+          "mutability": "",
+          "modifiers": [],
+          "params": [
+            "to",
+            "amount"
+          ],
+          "signature": "function transfer(address to, uint256 amount) external returns (bool)",
+          "has_body": false
+        },
+        {
+          "name": "transferFrom",
+          "contract": "IERC20",
+          "file": "src/Vault.sol",
+          "line": 6,
+          "visibility": "external",
+          "mutability": "",
+          "modifiers": [],
+          "params": [
+            "from",
+            "to",
+            "amount"
+          ],
+          "signature": "function transferFrom(address from, address to, uint256 amount) external returns (bool)",
+          "has_body": false
+        },
+        {
+          "name": "initialize",
+          "contract": "DemoVault",
+          "file": "src/Vault.sol",
+          "line": 25,
+          "visibility": "external",
+          "mutability": "",
+          "modifiers": [],
+          "params": [
+            "newOwner"
+          ],
+          "signature": "function initialize(address newOwner) external",
+          "has_body": true
+        },
+        {
+          "name": "deposit",
+          "contract": "DemoVault",
+          "file": "src/Vault.sol",
+          "line": 29,
+          "visibility": "external",
+          "mutability": "",
+          "modifiers": [],
+          "params": [
+            "amount"
+          ],
+          "signature": "function deposit(uint256 amount) external",
+          "has_body": true
+        },
+        {
+          "name": "withdraw",
+          "contract": "DemoVault",
+          "file": "src/Vault.sol",
+          "line": 35,
+          "visibility": "external",
+          "mutability": "",
+          "modifiers": [],
+          "params": [
+            "amount"
+          ],
+          "signature": "function withdraw(uint256 amount) external",
+          "has_body": true
+        },
+        {
+          "name": "mintShares",
+          "contract": "DemoVault",
+          "file": "src/Vault.sol",
+          "line": 41,
+          "visibility": "external",
+          "mutability": "",
+          "modifiers": [],
+          "params": [
+            "to",
+            "amount"
+          ],
+          "signature": "function mintShares(address to, uint256 amount) external",
+          "has_body": true
+        },
+        {
+          "name": "emergencyWithdraw",
+          "contract": "DemoVault",
+          "file": "src/Vault.sol",
+          "line": 46,
+          "visibility": "external",
+          "mutability": "",
+          "modifiers": [],
+          "params": [],
+          "signature": "function emergencyWithdraw() external",
+          "has_body": true
+        },
+        {
+          "name": "enterLottery",
+          "contract": "DemoVault",
+          "file": "src/Vault.sol",
+          "line": 51,
+          "visibility": "external",
+          "mutability": "payable",
+          "modifiers": [],
+          "params": [],
+          "signature": "function enterLottery() external payable",
+          "has_body": true
+        },
+        {
+          "name": "pickWinner",
+          "contract": "DemoVault",
+          "file": "src/Vault.sol",
+          "line": 55,
+          "visibility": "external",
+          "mutability": "",
+          "modifiers": [],
+          "params": [],
+          "signature": "function pickWinner() external",
+          "has_body": true
+        }
+      ]
+    }
+  ],
+  "maps": {
+    "permissions": [
+      {
+        "kind": "entry-point",
+        "file": "src/Vault.sol",
+        "line": 25,
+        "detail": "DemoVault.initialize() [external] guards: NO MODIFIER",
+        "evidence": "function initialize(address newOwner) external {"
+      },
+      {
+        "kind": "entry-point",
+        "file": "src/Vault.sol",
+        "line": 29,
+        "detail": "DemoVault.deposit() [external] guards: NO MODIFIER",
+        "evidence": "function deposit(uint256 amount) external {"
+      },
+      {
+        "kind": "entry-point",
+        "file": "src/Vault.sol",
+        "line": 35,
+        "detail": "DemoVault.withdraw() [external] guards: NO MODIFIER",
+        "evidence": "function withdraw(uint256 amount) external {"
+      },
+      {
+        "kind": "entry-point",
+        "file": "src/Vault.sol",
+        "line": 41,
+        "detail": "DemoVault.mintShares() [external] guards: NO MODIFIER",
+        "evidence": "function mintShares(address to, uint256 amount) external {"
+      },
+      {
+        "kind": "entry-point",
+        "file": "src/Vault.sol",
+        "line": 46,
+        "detail": "DemoVault.emergencyWithdraw() [external] guards: NO MODIFIER",
+        "evidence": "function emergencyWithdraw() external {"
+      },
+      {
+        "kind": "entry-point",
+        "file": "src/Vault.sol",
+        "line": 51,
+        "detail": "DemoVault.enterLottery() [external, payable] guards: NO MODIFIER",
+        "evidence": "function enterLottery() external payable {"
+      },
+      {
+        "kind": "entry-point",
+        "file": "src/Vault.sol",
+        "line": 55,
+        "detail": "DemoVault.pickWinner() [external] guards: NO MODIFIER",
+        "evidence": "function pickWinner() external {"
+      }
+    ],
+    "funds": [
+      {
+        "kind": "token-in",
+        "file": "src/Vault.sol",
+        "line": 30,
+        "detail": "token-in",
+        "evidence": "token.transferFrom(msg.sender, address(this), amount);"
+      },
+      {
+        "kind": "token-out",
+        "file": "src/Vault.sol",
+        "line": 38,
+        "detail": "token-out",
+        "evidence": "token.transfer(msg.sender, amount);"
+      },
+      {
+        "kind": "eth-out",
+        "file": "src/Vault.sol",
+        "line": 48,
+        "detail": "eth-out",
+        "evidence": "payable(msg.sender).call{value: address(this).balance}(\"\");"
+      },
+      {
+        "kind": "eth-out",
+        "file": "src/Vault.sol",
+        "line": 59,
+        "detail": "eth-out",
+        "evidence": "payable(players[rand]).transfer(address(this).balance);"
+      }
+    ],
+    "external_calls": [
+      {
+        "kind": "call",
+        "file": "src/Vault.sol",
+        "line": 48,
+        "detail": "call",
+        "evidence": "payable(msg.sender).call{value: address(this).balance}(\"\");"
+      }
+    ]
+  },
+  "finding_counts": {
+    "initialize-no-guard": 1,
+    "sensitive-function-no-access-control": 4,
+    "unchecked-erc20-transfer": 2,
+    "tx-origin-auth": 1,
+    "unchecked-low-level-call": 1,
+    "weak-randomness": 1
+  },
+  "checklist_items": 17
+}

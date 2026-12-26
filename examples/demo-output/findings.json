@@ -1,0 +1,162 @@
+[
+  {
+    "detector": "initialize-no-guard",
+    "title": "initialize() has no initializer guard",
+    "file": "src/Vault.sol",
+    "line": 25,
+    "evidence": "function initialize(address newOwner) external {",
+    "hypothesis": "An unguarded initializer can be called again — by anyone — to reset the owner or critical configuration, especially on a proxy whose implementation was left uninitialized.",
+    "confidence": "high",
+    "needs_human": [
+      "Is there a one-time flag checked in a parent contract?",
+      "Was the implementation contract itself initialized at deploy time?"
+    ],
+    "recommendation": "Use OpenZeppelin's initializer modifier and disable initializers on the implementation.",
+    "severity": null,
+    "status": "needs-verification"
+  },
+  {
+    "detector": "sensitive-function-no-access-control",
+    "title": "Sensitive function initialize() has no visible access control",
+    "file": "src/Vault.sol",
+    "line": 25,
+    "evidence": "function initialize(address newOwner) external {",
+    "hypothesis": "initialize() is external and carries no access-control modifier or explicit msg.sender check. If it moves funds, mints, or changes configuration, anyone may be able to call it.",
+    "confidence": "medium",
+    "needs_human": [
+      "Is authorization enforced inside an internal function it calls?",
+      "Is this intentionally permissionless (e.g. a public mint with caps)?"
+    ],
+    "recommendation": "Add an explicit role/owner check, or document why the function is permissionless.",
+    "severity": null,
+    "status": "needs-verification"
+  },
+  {
+    "detector": "unchecked-erc20-transfer",
+    "title": "Unchecked return value of .transferFrom()",
+    "file": "src/Vault.sol",
+    "line": 30,
+    "evidence": "token.transferFrom(msg.sender, address(this), amount);",
+    "hypothesis": "Some ERC20 tokens return false instead of reverting. Ignoring the return value can credit deposits that never arrived, or record payouts that never left.",
+    "confidence": "medium",
+    "needs_human": [
+      "Is the receiver really an ERC20 token (not an ETH address)?",
+      "Does the token revert on failure, or return false?"
+    ],
+    "recommendation": "Use SafeERC20 (safeTransfer / safeTransferFrom) or check the boolean.",
+    "severity": null,
+    "status": "needs-verification"
+  },
+  {
+    "detector": "sensitive-function-no-access-control",
+    "title": "Sensitive function withdraw() has no visible access control",
+    "file": "src/Vault.sol",
+    "line": 35,
+    "evidence": "function withdraw(uint256 amount) external {",
+    "hypothesis": "withdraw() is external and carries no access-control modifier or explicit msg.sender check. If it moves funds, mints, or changes configuration, anyone may be able to call it.",
+    "confidence": "medium",
+    "needs_human": [
+      "Is authorization enforced inside an internal function it calls?",
+      "Is this intentionally permissionless (e.g. a public mint with caps)?"
+    ],
+    "recommendation": "Add an explicit role/owner check, or document why the function is permissionless.",
+    "severity": null,
+    "status": "needs-verification"
+  },
+  {
+    "detector": "unchecked-erc20-transfer",
+    "title": "Unchecked return value of .transfer()",
+    "file": "src/Vault.sol",
+    "line": 38,
+    "evidence": "token.transfer(msg.sender, amount);",
+    "hypothesis": "Some ERC20 tokens return false instead of reverting. Ignoring the return value can credit deposits that never arrived, or record payouts that never left.",
+    "confidence": "medium",
+    "needs_human": [
+      "Is the receiver really an ERC20 token (not an ETH address)?",
+      "Does the token revert on failure, or return false?"
+    ],
+    "recommendation": "Use SafeERC20 (safeTransfer / safeTransferFrom) or check the boolean.",
+    "severity": null,
+    "status": "needs-verification"
+  },
+  {
+    "detector": "sensitive-function-no-access-control",
+    "title": "Sensitive function mintShares() has no visible access control",
+    "file": "src/Vault.sol",
+    "line": 41,
+    "evidence": "function mintShares(address to, uint256 amount) external {",
+    "hypothesis": "mintShares() is external and carries no access-control modifier or explicit msg.sender check. If it moves funds, mints, or changes configuration, anyone may be able to call it.",
+    "confidence": "medium",
+    "needs_human": [
+      "Is authorization enforced inside an internal function it calls?",
+      "Is this intentionally permissionless (e.g. a public mint with caps)?"
+    ],
+    "recommendation": "Add an explicit role/owner check, or document why the function is permissionless.",
+    "severity": null,
+    "status": "needs-verification"
+  },
+  {
+    "detector": "sensitive-function-no-access-control",
+    "title": "Sensitive function emergencyWithdraw() has no visible access control",
+    "file": "src/Vault.sol",
+    "line": 46,
+    "evidence": "function emergencyWithdraw() external {",
+    "hypothesis": "emergencyWithdraw() is external and carries no access-control modifier or explicit msg.sender check. If it moves funds, mints, or changes configuration, anyone may be able to call it.",
+    "confidence": "medium",
+    "needs_human": [
+      "Is authorization enforced inside an internal function it calls?",
+      "Is this intentionally permissionless (e.g. a public mint with caps)?"
+    ],
+    "recommendation": "Add an explicit role/owner check, or document why the function is permissionless.",
+    "severity": null,
+    "status": "needs-verification"
+  },
+  {
+    "detector": "tx-origin-auth",
+    "title": "tx.origin used in contract logic",
+    "file": "src/Vault.sol",
+    "line": 47,
+    "evidence": "require(tx.origin == owner, \"not owner\");",
+    "hypothesis": "If tx.origin gates authorization, a phishing contract can trick the legitimate account into calling it and pass the check from an intermediate contract.",
+    "confidence": "high",
+    "needs_human": [
+      "Is this an authorization check, or a harmless use (e.g. logging)?",
+      "Can an intermediate contract sit between the EOA and this call?"
+    ],
+    "recommendation": "Authorize with msg.sender (and explicit roles) instead of tx.origin.",
+    "severity": null,
+    "status": "needs-verification"
+  },
+  {
+    "detector": "unchecked-low-level-call",
+    "title": "Unchecked return value of .call()",
+    "file": "src/Vault.sol",
+    "line": 48,
+    "evidence": "payable(msg.sender).call{value: address(this).balance}(\"\");",
+    "hypothesis": "Low-level calls do not revert on failure. If accounting was already updated, a failed transfer can silently desynchronize balances from actual funds.",
+    "confidence": "high",
+    "needs_human": [
+      "Was state (balances, credits) updated before this call?",
+      "Can the recipient make this call fail on purpose?"
+    ],
+    "recommendation": "Capture the success flag and revert on failure, or use a checked helper.",
+    "severity": null,
+    "status": "needs-verification"
+  },
+  {
+    "detector": "weak-randomness",
+    "title": "block.timestamp used in a randomness-sensitive context",
+    "file": "src/Vault.sol",
+    "line": 57,
+    "evidence": "keccak256(abi.encodePacked(block.timestamp, msg.sender))",
+    "hypothesis": "Block values are visible to, and partly influenceable by, block producers and other callers in the same block. Using them as randomness lets an attacker predict or bias the outcome.",
+    "confidence": "medium",
+    "needs_human": [
+      "Does value depend on this outcome (prizes, mint traits, ordering)?",
+      "Can a caller revert or re-roll when the outcome is unfavorable?"
+    ],
+    "recommendation": "Use a verifiable randomness source (e.g. Chainlink VRF) or a commit-reveal scheme.",
+    "severity": null,
+    "status": "needs-verification"
+  }
+]
